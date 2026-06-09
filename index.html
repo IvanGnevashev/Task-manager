@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager — Менеджер задач</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Твои JS модули подключишь позже -->
+  <!-- <script type="module" src="src/index.js"></script> -->
+</head>
+<body>
+  <div class="app-container">
+    <!-- Заголовок -->
+    <header class="app-header">
+      <h1 class="app-title">📋 Менеджер задач</h1>
+      <p class="app-subtitle">Мини-приложение на чистой архитектуре</p>
+    </header>
+
+    <!-- Форма добавления задачи -->
+    <form class="task-form" id="task-form">
+      <input 
+        type="text" 
+        class="task-input" 
+        id="task-input" 
+        placeholder="Что нужно сделать?" 
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-icon">＋</span>
+        Добавить
+      </button>
+    </form>
+
+    <!-- Фильтры -->
+    <div class="filters" id="filters">
+      <button class="filter-btn filter-btn--active" data-filter="all">
+        📄 Все <span class="filter-count" id="count-all">0</span>
+      </button>
+      <button class="filter-btn" data-filter="active">
+        ⏳ Активные <span class="filter-count" id="count-active">0</span>
+      </button>
+      <button class="filter-btn" data-filter="completed">
+        ✅ Завершённые <span class="filter-count" id="count-completed">0</span>
+      </button>
+    </div>
+
+    <!-- Список задач -->
+    <main class="task-list-container">
+      <!-- Контейнер для рендера задач -->
+      <ul class="task-list" id="task-list">
+        <!-- Пример структуры одной задачи (будет генерироваться JS) -->
+        <!-- 
+        <li class="task-item" data-id="...">
+          <div class="task-item__main">
+            <button class="task-toggle" data-action="toggle">○</button>
+            <span class="task-text">Пример задачи</span>
+          </div>
+          <button class="task-delete" data-action="delete">×</button>
+        </li>
+        -->
+      </ul>
+
+      <!-- Пустое состояние (когда нет задач) -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state__icon">🎉</div>
+        <h3>Пока задач нет</h3>
+        <p>Добавь первую задачу, чтобы начать</p>
+      </div>
+    </main>
+
+    <!-- Футер с информацией -->
+    <footer class="app-footer">
+      <p>
+        <span class="footer-counter">Всего задач: <strong id="total-counter">0</strong></span>
+        <span class="footer-hint">Кликни на задачу, чтобы отметить</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Никакого встроенного JS! Только HTML и CSS -->
+</body>
+</html>
