@@ -1,18 +1,18 @@
 import {saveTasks} from '../api/storage'
 
-export const statusModel = [];
+export const tasks = [];
 
-function addTask(id, text, ) {
+function addTask(text) {
     const task = {
-        id: '',
+        id: Date.now(),
         text: text,
-        completed: ''
+        completed: false
     };
-    statusModel.push(task);
+    tasks.push(task);
 };
 
 function delTask(idTask) {
-    statusModel.filter(obj => obj.id != idTask);
+    tasks.slice()
 };
 
 function switchTask() {
