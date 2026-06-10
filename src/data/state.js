@@ -1,6 +1,6 @@
 import {saveTasks} from '../api/storage'
 
-export const tasks = [];
+export let tasks = [];
 
 function addTask(text) {
     const task = {
@@ -12,13 +12,24 @@ function addTask(text) {
 };
 
 function delTask(idTask) {
-    tasks.slice()
+    const newTasks = tasks.filter(task => task.id != idTask);
+    tasks = newTasks;
 };
 
-function switchTask() {
-
+function switchTask(idTask) {
+    const newTasks = tasks.map(task => {
+        if(task.id === idTask) {
+            return {
+                ...task,
+                completed: !task.completed
+            }
+        } else {
+            return task
+        }
+    });
+    tasks = newTasks;
 };
 
 function getAllTasks() {
-
+    return structuredClone(tasks)
 };
